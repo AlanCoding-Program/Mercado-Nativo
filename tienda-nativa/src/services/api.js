@@ -1,8 +1,6 @@
 import { PRODUCTOS_MOCK } from "./productosMock";
 
-// true  = usa datos de prueba (no necesita backend)
-// false = se comunica con el backend real
-const USAR_MOCK = true;
+const USAR_MOCK = false;
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "http://192.168.0.10:3000";
 

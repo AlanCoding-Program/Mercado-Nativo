@@ -1,37 +1,36 @@
-
-const URL_API = "https://dummyjson.com/products";
-
-function adaptarProducto(producto) {
-    return {
-        id: producto.id,
-        nombre: producto.title,
-        descripcion: producto.description,
-        categoria: producto.category,
-        precio: producto.price,
-        stock: producto.stock,
-        imagen: producto.thumbnail,
-    };
-}
+const pool = require("../config/database");
 
 async function obtenerProductos() {
-    const respuesta = await fetch(`${URL_API}?limit=30`);
-    
-    if (!respuesta.ok) {throw new Error("No se pudo obtener el catálogo externo");}
-    
-    const datos = await respuesta.json();
-    return datos.products.map(adaptarProducto);
+    const consulta = `SELECT
+                        id,
+                        nombre,
+                        descripcion,
+                        categoria,
+                        precio,
+                        stock,
+                        imagen
+                    FROM productos ORDER BY id ASC`;
+
+    const resultado = await pool.query(consulta);
+
+    return resultado.rows;
 }
 
 async function obtenerProducto(id) {
-    const respuesta = await fetch(`${URL_API}/${id}`);
-    
-    if (!respuesta.ok) {throw new Error("Producto no encontrado");}
-    
-    const producto = await respuesta.json();
-    return adaptarProducto(producto);
+    const consulta = `SELECT
+                        id,
+                        nombre,
+                        descripcion,
+                        categoria,
+                        precio,
+                        stock,
+                        imagen
+                    FROM productos WHERE id = $1`;
+
+    const resultado = await pool.query(consulta, [id]);
+
+    return resultado.rows[0] || null;
 }
 
-module.exports = {
-    obtenerProductos,
-    obtenerProducto,
-};
+module.exports = {obtenerProductos,obtenerProducto};
+

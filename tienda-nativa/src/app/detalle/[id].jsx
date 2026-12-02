@@ -55,7 +55,7 @@ export default function DetalleProducto() {
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilos.contenidoDetalle}>
-        <Image source={{ uri: producto.imagen }} style={estilos.imagenDetalle} resizeMode="contain" />
+        {producto.imagen ? (<Image source={{ uri: producto.imagen }} style={estilos.imagenDetalle} resizeMode="contain"/>) : (<View style={estilos.imagenDetalle}><Text>Imagen no disponible</Text></View>)}
         <View style={estilos.detalleContenido}>
           <Text style={estilos.detalleCategoria}>{producto.categoria}</Text>
           <Text style={estilos.detalleNombre}>{producto.nombre}</Text>
