@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/images/splash-icon.png" alt="Logo de Tienda Nativa" width="600">
+  <img src="tienda-nativa/assets/images/splash-icon.png" alt="Logo de Tienda Nativa" width="600">
 </p>
 
 <p align="center">
