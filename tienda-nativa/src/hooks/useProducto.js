@@ -16,8 +16,8 @@ export function useProducto(id) {
                 const datos = await obtenerProducto(id);
                 
                 if (!cancelado) setProducto(datos.producto || datos);
-            } catch {
-                if (!cancelado) setError("No se pudo cargar la información del producto.");
+            } catch (e) {
+                if (!cancelado) setError(e.message || "No se pudo cargar la información del producto.");
             } finally {
                 if (!cancelado) setCargando(false);
             }

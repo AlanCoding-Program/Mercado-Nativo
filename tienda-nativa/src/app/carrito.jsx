@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import {View,Text,FlatList,TextInput,Alert,ActivityIndicator,} from "react-native";
+import {View,Text,FlatList,TextInput,ActivityIndicator,} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 
@@ -21,6 +21,7 @@ export default function PantallaCarrito() {
 
   const {carrito,cambiarCantidad,eliminarDelCarrito,vaciarCarrito,total,} = useCarrito();
 
+  // Usamos el aviso flotante en vez de Alert, porque Alert.alert NO funciona en el navegador
   const { mostrarAviso } = useAviso();
 
   // Quita un producto y avisa cuál fue. Buscamos el nombre ANTES de borrarlo.
@@ -48,22 +49,19 @@ export default function PantallaCarrito() {
     if (procesando) return;
 
     if (!carrito.length) {
-      Alert.alert("Carrito vacío", "Agregá productos antes de comprar.");
+      mostrarAviso("Agregá productos antes de comprar", "info");
       return;
     }
 
     if (!nombre.trim() || !email.trim() || !direccion.trim()) {
-      Alert.alert(
-        "Datos incompletos",
-        "Completá tu nombre, email y dirección."
-      );
+      mostrarAviso("Completá tu nombre, email y dirección", "info");
       return;
     }
 
     const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
     if (!emailValido) {
-      Alert.alert("Email inválido", "Ingresá una dirección de email válida.");
+      mostrarAviso("Ingresá una dirección de email válida", "info");
       return;
     }
 
@@ -94,9 +92,7 @@ export default function PantallaCarrito() {
       vaciarCarrito();
       setCompraFinalizada(true);
     } catch (error) {
-      Alert.alert(
-        "No se pudo completar la compra", error.message || "Intentá nuevamente."
-      );
+      mostrarAviso(error.message || "No se pudo completar la compra. Intentá nuevamente.", "quitar", 4500);
     } finally {
       setProcesando(false);
     }
