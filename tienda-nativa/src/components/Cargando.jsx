@@ -8,4 +8,4 @@ export default function Cargando({ texto = "Cargando..." }) {
         <Text style={estilos.textoSecundario}>{texto}</Text>
     </View>
     );
-}
+}

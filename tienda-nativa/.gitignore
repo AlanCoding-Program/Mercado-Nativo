@@ -31,7 +31,11 @@ yarn-error.*
 *.pem
 
 # local env files
+<<<<<<< HEAD
 .env*.local
+=======
+.env
+>>>>>>> 2bcfdd40171e3d11247dd19998a77153a9cb12ff
 
 # typescript
 *.tsbuildinfo

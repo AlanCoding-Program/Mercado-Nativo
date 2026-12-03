@@ -87,4 +87,4 @@ export default function DetalleProducto() {
       </ScrollView>
     </SafeAreaView>
   );
-}
+}
