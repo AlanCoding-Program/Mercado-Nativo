@@ -4,6 +4,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const productosRoutes = require("./routes/productos-routes");
+const checkoutRoutes = require("./routes/checkout-routes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,5 +18,6 @@ app.get("/", (req, res) => {
 });
 
 app.use("/productos", productosRoutes);
+app.use("/checkout", checkoutRoutes);
 
 app.listen(PORT, () => {console.log(`Servidor ejecutándose en http://localhost:${PORT}`);});
