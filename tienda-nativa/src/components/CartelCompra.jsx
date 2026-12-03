@@ -50,8 +50,7 @@ function Confeti({ pieza, ancho, alto }) {
 
   return (
     <Animated.View
-      pointerEvents="none"
-      style={[estilos.confeti, { left: pieza.izquierda * (ancho - 10), backgroundColor: pieza.color }, estiloAnimado]}
+      style={[estilos.confeti, { left: pieza.izquierda * (ancho - 10), backgroundColor: pieza.color, pointerEvents: "none" }, estiloAnimado]}
     />
   );
 }

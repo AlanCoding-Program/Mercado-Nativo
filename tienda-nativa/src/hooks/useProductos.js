@@ -12,8 +12,9 @@ export function useProductos() {
             setError("");
             const datos = await obtenerProductos();
             setProductos(Array.isArray(datos) ? datos : datos.productos || []);
-        } catch {
-            setError("No se pudieron cargar los productos. Intentá de nuevo.");
+        } catch (e) {
+            // Mostramos el motivo real (ej: "No pudimos conectarnos con el servidor...")
+            setError(e.message || "No se pudieron cargar los productos. Intentá de nuevo.");
         } finally {
             setCargando(false);
         }

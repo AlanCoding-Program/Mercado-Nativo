@@ -24,15 +24,16 @@ export function AvisoProvider({ children }) {
   const temporizador = useRef(null);
   const insets = useSafeAreaInsets(); // para no tapar la barra de notificaciones del celu
 
-  const mostrarAviso = (texto, tipo = "info") => {
+  // duracion = cuántos milisegundos se queda en pantalla (los errores largos necesitan más tiempo para leerse)
+  const mostrarAviso = (texto, tipo = "info", duracion = 2000) => {
     // Si ya había un aviso esperando para irse, cancelamos esa cuenta regresiva
     clearTimeout(temporizador.current);
 
     // Le damos un id nuevo para que React lo vuelva a animar aunque el texto sea igual
     setAviso({ id: Date.now(), texto, tipo });
 
-    // A los 2 segundos lo sacamos
-    temporizador.current = setTimeout(() => setAviso(null), 2000);
+    // Pasado el tiempo lo sacamos
+    temporizador.current = setTimeout(() => setAviso(null), duracion);
   };
 
   // Al cerrar la app limpiamos el temporizador
@@ -49,8 +50,7 @@ export function AvisoProvider({ children }) {
       {aviso && (
         <Animated.View
           key={aviso.id}
-          pointerEvents="none"
-          style={[estilos.aviso, { bottom: insets.bottom + 85 }]}
+          style={[estilos.aviso, { bottom: insets.bottom + 85, pointerEvents: "none" }]}
           entering={getAnimation("fadeAbajo", { resorte: true })}
           exiting={getAnimationSalida("abajo")}
         >

@@ -13,7 +13,7 @@ import { useCarrito } from "@/context/CarritoContext";
 import { estilos } from "@/styles/styles";
 
 // Logo de la tienda (está en assets/images)
-const LOGO = require("../../assets/images/logo-tienda-nativa.png");
+const LOGO = require("../../assets/images/tienda-nativa-banner.png");
 
 export default function Header() {
   const router = useRouter();
