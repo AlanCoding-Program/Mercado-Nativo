@@ -129,6 +129,12 @@ async function realizarCheckout(datosCompra) {
             mensaje: "Compra simulada correctamente",
             numeroOrden,
             total,
+            comprador: {
+                nombre: comprador.nombre.trim(),
+                email: comprador.email.trim().toLowerCase(),
+                direccion: comprador.direccion.trim(),
+            },
+            detalles,
         };
 
     } catch (error) {

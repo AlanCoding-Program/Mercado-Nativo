@@ -2,13 +2,24 @@ const express = require("express");
 const router = express.Router();
 
 const { realizarCheckout } = require("../services/checkout-service");
+const { enviarConfirmacionCompra } = require("../services/email-service");
 
 router.post("/", async (req, res) => {
     try {
         const resultado = await realizarCheckout(req.body);
-
-        res.status(201).json(resultado);
-
+        let correoEnviado = false;
+        try {
+            await enviarConfirmacionCompra(resultado);
+            correoEnviado = true;
+        } catch (errorCorreo) {
+            console.error("La compra se registró, pero falló el email:", errorCorreo.message);
+        }
+        
+        res.status(201).json({
+            ...resultado,
+            correoEnviado,
+            mensajeCorreo: correoEnviado ? "Comprobante enviado al correo del comprador" : "Compra registrada, pero no se pudo enviar el comprobante",
+        });
     } catch (error) {
         console.error("Error al procesar el checkout:", error);
 
